@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ismycountrycooked.com · Anthropic Global AI Divide &amp; Housing Passport</title>
+<meta name="description" content="Search 190+ countries, all 50 US states &amp; major cities. Stamp your 2027 economic passport using Anthropic Economic Index (AUI), OECD housing affordability &amp; IMF GDP data." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ismycountrycooked.com" />
+<meta property="og:title" content="ismycountrycooked.com · Anthropic 2027 AI Passport" />
+<meta property="og:description" content="Grounded in Anthropic Economic Index (AUI), OECD Housing-to-Income &amp; IMF GDP. Stamp your country, US state, or city passport in 3 seconds." />
+<meta property="og:image" content="https://ismycountrycooked.com/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ismycountrycooked.com · Anthropic 2027 AI Passport" />
+<meta name="twitter:description" content="190 countries, all 50 US states &amp; major cities stamped with Anthropic AUI + years to buy a home." />
+<meta name="twitter:image" content="https://ismycountrycooked.com/og.jpg" />
+<meta name="theme-color" content="#F4EFE6" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- TOP EDITORIAL RESEARCH BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-seal" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8C67D" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <ellipse cx="12" cy="12" rx="4.5" ry="9"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+        </span>
+        <span class="brand-name">ismycountrycooked.com</span>
+        <span class="brand-sub">ANTHROPIC AEI × HOUSING</span>
+      </a>
+
+      <nav class="nav-tabs">
+        <a href="#passportStage" class="nav-tab active" data-nav="passport">Passport Stamp</a>
+        <a href="#mapSection" class="nav-tab" data-nav="map">Global &amp; US Map</a>
+        <a href="#vsSection" class="nav-tab" data-nav="vs">VS Battle</a>
+        <a href="#rankingsSection" class="nav-tab" data-nav="rankings">Rankings (190+)</a>
+      </nav>
+
+      <div class="top-right">
+        <button class="pill-btn" id="sfxBtn" type="button" aria-pressed="true" title="Toggle mechanical rubber stamp sound">
+          <span class="led on" id="sfxLed"></span>
+          <span id="sfxTxt">STAMP SFX</span>
+        </button>
+        <button class="pill-btn dark" id="randomBtn" type="button">✦ Random Stamp</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="shell">
+      <!-- EDITORIAL HERO + INSTANT SEARCH -->
+      <section class="hero">
+        <div class="hero-kicker">
+          <span class="hk-dot"></span>
+          <span>ANTHROPIC ECONOMIC INDEX 2026 (UNDERCURRENTS) · OECD HOUSING · IMF GDP</span>
+        </div>
+        <h1 class="hero-h1">Anthropic mapped who wins 2027.<br /><em>Stamp your passport.</em></h1>
+        <p class="hero-sub">
+          Type any <b>country, US state, or major city</b> to inspect your real Anthropic AI Usage Index (AUI), automation vs. augmentation split, how many years of salary it takes to buy a home, and your top 3 escape destinations for 2027.
+        </p>
+
+        <!-- GIANT INSTANT SEARCH BAR -->
+        <div class="search-wrap" id="searchWrap">
+          <div class="search-box">
+            <span class="search-ico" aria-hidden="true">⌕</span>
+            <input id="placeSearch" type="text" placeholder="Search 190+ places: London, California, Toronto, Singapore, India, Texas, Tokyo, D.C., Dubai..." autocomplete="off" />
+            <span class="search-cnt mono" id="totalCountPill">190 PLACES</span>
+          </div>
+          <div class="search-drop hidden" id="searchDrop" role="listbox"></div>
+        </div>
+
+        <!-- HOT DEBATE QUICK STAMPS -->
+        <div class="quick-pills" id="quickPills"></div>
+      </section>
+
+      <!-- CENTERPIECE: REALISTIC OPEN BIOMETRIC PASSPORT + SLAMMING RUBBER STAMP -->
+      <section class="passport-stage" id="passportStage">
+        <div class="desk-meta">
+          <span class="mono dm-left" id="deskCaseNo">DOSSIER // AEI-2026-GEO-001</span>
+          <span class="mono dm-mid">CLICK ANY REGION BELOW OR SEARCH ABOVE TO RE-STAMP</span>
+          <div class="dm-actions">
+            <button class="mini-act" id="reStampBtn" type="button">↻ Re-Stamp</button>
+            <button class="mini-act" id="openVsBtn" type="button">⚔ Compare VS</button>
+            <button class="mini-act accent" id="downloadCardBtn" type="button">↓ Save PNG Card</button>
+            <a class="mini-act dark" id="shareXBtn" href="#" target="_blank" rel="noopener">Share on X ↗</a>
+          </div>
+        </div>
+
+        <div class="passport-book-wrap">
+          <div class="passport-book" id="passportBook">
+            <!-- Dynamic Diplomatic Cover Frame behind pages -->
+            <div class="passport-cover-frame" id="passportCoverFrame"></div>
+            <div class="passport-spine" aria-hidden="true"></div>
+
+            <!-- LEFT PAGE: OFFICIAL IDENTITY, FLAG, ANTHROPIC AUI GAUGE & MRZ -->
+            <div class="pp-page pp-left">
+              <div class="guilloche-bg" aria-hidden="true"></div>
+              <div class="pp-header">
+                <span class="mono pp-doc-type" id="ppDocType">ECONOMIC PASSPORT · 2027</span>
+                <span class="mono pp-iso" id="ppIso">CODE // GBR-LON</span>
+              </div>
+
+              <div class="pp-id-block">
+                <div class="pp-emblem-box" id="ppEmblemBox">
+                  <span class="pp-flag" id="ppFlag">🇬🇧</span>
+                  <span class="pp-cover-lbl mono" id="ppCoverLbl">DIPLOMATIC EDITION</span>
+                </div>
+                <div class="pp-id-text">
+                  <div class="pp-region-tag mono" id="ppRegionTag">CITY · UNITED KINGDOM · EUROPE</div>
+                  <h2 class="pp-place-name" id="ppPlaceName">London</h2>
+                  <div class="pp-subtitle" id="ppSubtitle">United Kingdom · Financial &amp; AI Hub</div>
+                </div>
+              </div>
+
+              <!-- ANTHROPIC AI USAGE INDEX (AUI) METER -->
+              <div class="aui-panel">
+                <div class="aui-top">
+                  <div>
+                    <div class="mono aui-k">ANTHROPIC AI USAGE INDEX (AUI)</div>
+                    <div class="aui-hint">Claude share ÷ working-age population (1.00x = global baseline)</div>
+                  </div>
+                  <div class="aui-score-wrap">
+                    <span class="aui-score mono" id="ppAuiScore">2.42x</span>
+                    <span class="aui-rank mono" id="ppAuiRank">#14 GLOBAL</span>
+                  </div>
+                </div>
+                <div class="aui-bar-track">
+                  <div class="aui-baseline" title="1.00x Global Baseline"><span>1.0x</span></div>
+                  <div class="aui-bar-fill" id="ppAuiFill"></div>
+                </div>
+                <div class="aui-ticks mono">
+                  <span>0.0x Lagging</span>
+                  <span>1.0x Baseline</span>
+                  <span>3.0x Hub</span>
+                  <span>5.0x+ Superpower</span>
+                </div>
+              </div>
+
+              <!-- AUTOMATION VS AUGMENTATION (REAL AEI DIMENSION) -->
+              <div class="split-panel">
+                <div class="split-head">
+                  <span class="mono">CLAUDE INTERACTION SPLIT (AEI 2026)</span>
+                  <span class="mono" id="ppSplitNums">41% AUTO · 59% AUGMENT</span>
+                </div>
+                <div class="split-bar">
+                  <div class="sb-auto" id="ppAutoBar" style="width:41%"></div>
+                  <div class="sb-aug" id="ppAugBar" style="width:59%"></div>
+                </div>
+                <div class="split-foot">
+                  <span><i class="dot-auto"></i> Automation (delegated)</span>
+                  <span><i class="dot-aug"></i> Augmentation (co-pilot)</span>
+                </div>
+              </div>
+
+              <!-- TOP CLAUDE TASK SIGNATURE -->
+              <div class="sig-row">
+                <div class="sig-box">
+                  <span class="mono sig-k">DOMINANT CLAUDE TASK</span>
+                  <span class="sig-v" id="ppTopTask">Software, Finance &amp; Writing (47%)</span>
+                </div>
+                <div class="sig-box">
+                  <span class="mono sig-k">GDP PER CAPITA (PPP)</span>
+                  <span class="sig-v mono" id="ppGdp">$61,400</span>
+                </div>
+              </div>
+
+              <!-- AUTHENTIC ICAO MACHINE READABLE ZONE (MRZ) -->
+              <div class="mrz-zone mono" id="ppMrz">
+                <div>P&lt;GBRLONDON&lt;&lt;ANTHROPIC&lt;AEI&lt;2027&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+                <div>AUI0242X&lt;AUTO41&lt;HOUSING214Y&lt;VERDICT&lt;COOKED&lt;7</div>
+              </div>
+            </div>
+
+            <!-- RIGHT PAGE: VISA GRID, SLAMMING RUBBER STAMP, HOUSING SHOCK & 2027 ESCAPE PLAN -->
+            <div class="pp-page pp-right">
+              <div class="guilloche-bg right" aria-hidden="true"></div>
+
+              <!-- ANIMATED PHYSICAL STAMP SLAMMER (3D Rubber Stamp Block + Permanent Weathered Ink Impression) -->
+              <div class="stamp-stage">
+                <div class="pp-header">
+                  <span class="mono pp-doc-type">IMMIGRATION &amp; 2027 ECONOMIC VERDICT</span>
+                  <span class="mono pp-iso" id="ppStampDate">31 DEC 2026</span>
+                </div>
+
+                <!-- Permanent Ink Stamp Impression on Visa Paper -->
+                <div class="ink-stamp" id="inkStamp">
+                  <div class="is-inner">
+                    <div class="is-top mono" id="isTop">ANTHROPIC AEI · 2027 VISA CONTROL</div>
+                    <div class="is-main" id="isMain">COOKED HOUSING</div>
+                    <div class="is-btm mono" id="isBtm">AUI 2.42x · 21.4 YRS TO BUY · HIGH EXPOSURE</div>
+                  </div>
+                </div>
+
+                <!-- Physical Wooden & Brass Stamp Head Animation Overlay -->
+                <div class="stamp-hammer" id="stampHammer" aria-hidden="true">
+                  <div class="sh-handle"></div>
+                  <div class="sh-brass">ANTHROPIC AEI</div>
+                  <div class="sh-rubber"></div>
+                </div>
+              </div>
+
+              <!-- 4 HARD ECONOMIC & HOUSING METRICS -->
+              <div class="visa-metrics">
+                <div class="vm-card">
+                  <span class="mono vm-k">YEARS TO BUY HOME</span>
+                  <span class="vm-v mono" id="ppHomeYrs">21.4 yrs</span>
+                  <span class="vm-sub" id="ppHomeNote">Median price ÷ income</span>
+                </div>
+                <div class="vm-card">
+                  <span class="mono vm-k">RENT BITE OF SALARY</span>
+                  <span class="vm-v mono" id="ppRentPct">51%</span>
+                  <span class="vm-sub">1BR city center vs net pay</span>
+                </div>
+                <div class="vm-card">
+                  <span class="mono vm-k">AI JOB EXPOSURE</span>
+                  <span class="vm-v mono" id="ppJobExp">64%</span>
+                  <span class="vm-sub">Tasks touched by Claude</span>
+                </div>
+                <div class="vm-card">
+                  <span class="mono vm-k">2027 SURVIVAL SCORE</span>
+                  <span class="vm-v mono" id="ppScore">42 / 100</span>
+                  <span class="vm-sub" id="ppScoreNote">High cost squeezes gain</span>
+                </div>
+              </div>
+
+              <!-- BRUTAL QUOTABLE VERDICT -->
+              <div class="verdict-quote">
+                <span class="mono vq-lbl">2027 FIELD ASSESSMENT</span>
+                <p class="vq-text" id="ppVerdict"></p>
+              </div>
+
+              <!-- TOP 3 ESCAPE BOARDING PASSES -->
+              <div class="escape-block">
+                <div class="eb-head">
+                  <span class="mono eb-k">TOP 3 SMARTEST 2027 MOVES FROM HERE</span>
+                  <span class="mono eb-hint">Click any pass to stamp it →</span>
+                </div>
+                <div class="boarding-grid" id="boardingGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE WORLD + ALL 50 US STATES ANTHROPIC AUI HEAT MAP -->
+      <section class="panel-sec" id="mapSection">
+        <div class="sec-head">
+          <div>
+            <div class="mono sec-k">INTERACTIVE TELEMETRY // ANTHROPIC ECONOMIC INDEX GEOGRAPHY</div>
+            <h2 class="sec-h2">The 2027 Global &amp; US AI Divide Map</h2>
+          </div>
+          <div class="seg-switch" id="mapModeSwitch">
+            <button class="sw-btn active" data-map="world" type="button">🌍 World Map (Countries &amp; Cities)</button>
+            <button class="sw-btn" data-map="us" type="button">🇺🇸 All 50 US States + D.C.</button>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-legend mono">
+            <span class="ml-item"><i style="background:#157347"></i> AI Superpower (3.0x+ AUI)</span>
+            <span class="ml-item"><i style="background:#D96B43"></i> High Hub / Cooked Housing</span>
+            <span class="ml-item"><i style="background:#1D4ED8"></i> 2027 Safe Haven</span>
+            <span class="ml-item"><i style="background:#B45309"></i> Falling Behind (&lt;0.6x AUI)</span>
+          </div>
+          <div class="map-canvas-wrap" id="mapWrap">
+            <canvas id="geoMapCanvas" width="1440" height="620"></canvas>
+            <div class="map-tooltip hidden" id="mapTooltip"></div>
+          </div>
+          <!-- US 50-State Interactive Tile Cartogram (shown when US tab active) -->
+          <div class="us-grid-wrap hidden" id="usGridWrap"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: HEAD-TO-HEAD VS BATTLE (REPLY-WAR ENGINE!) -->
+      <section class="panel-sec" id="vsSection">
+        <div class="sec-head">
+          <div>
+            <div class="mono sec-k">SIDE-BY-SIDE SHOWDOWN // SETTLE THE DEBATE</div>
+            <h2 class="sec-h2">Passport <em>VS</em> Passport</h2>
+          </div>
+          <div class="vs-presets" id="vsPresets">
+            <button class="vsp-btn" data-a="us-ca" data-b="us-tx" type="button">California vs Texas</button>
+            <button class="vsp-btn" data-a="city-london" data-b="city-dubai" type="button">London vs Dubai</button>
+            <button class="vsp-btn" data-a="city-toronto" data-b="city-tokyo" type="button">Toronto vs Tokyo</button>
+            <button class="vsp-btn" data-a="c-us" data-b="c-in" type="button">USA vs India</button>
+            <button class="vsp-btn" data-a="c-sg" data-b="c-ch" type="button">Singapore vs Switzerland</button>
+          </div>
+        </div>
+
+        <div class="vs-board">
+          <div class="vs-pickers">
+            <select id="vsSelectA" class="vs-select" aria-label="First region"></select>
+            <span class="vs-badge mono">VS</span>
+            <select id="vsSelectB" class="vs-select" aria-label="Second region"></select>
+          </div>
+          <div class="vs-cards" id="vsCards"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: FULL SEARCHABLE & FILTERABLE 190+ RANKING LEDGER -->
+      <section class="panel-sec" id="rankingsSection">
+        <div class="sec-head">
+          <div>
+            <div class="mono sec-k">COMPLETE 2027 INDEX // CLICK ANY ROW TO STAMP</div>
+            <h2 class="sec-h2">Full Global, US State &amp; City Rankings</h2>
+          </div>
+          <div class="rank-filters">
+            <button class="rf-btn active" data-filter="all" type="button">All (190)</button>
+            <button class="rf-btn" data-filter="country" type="button">Countries</button>
+            <button class="rf-btn" data-filter="state" type="button">US States (51)</button>
+            <button class="rf-btn" data-filter="city" type="button">Major Cities</button>
+            <button class="rf-btn" data-filter="cooked" type="button">Cooked Housing</button>
+            <button class="rf-btn" data-filter="superpower" type="button">AI Superpowers</button>
+            <button class="rf-btn" data-filter="haven" type="button">2027 Safe Havens</button>
+          </div>
+        </div>
+
+        <div class="rank-table-wrap">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Place</th>
+                <th>Anthropic AUI</th>
+                <th>Auto / Augment</th>
+                <th>Years to Buy Home</th>
+                <th>Rent Bite</th>
+                <th>2027 Stamp</th>
+              </tr>
+            </thead>
+            <tbody id="rankTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <b>ismycountrycooked.com</b> · Modeled from the <b>Anthropic Economic Index</b> (Geographic Report &amp; Dec 2026 <i>Undercurrents</i>), OECD Housing Price-to-Income ratios, Numbeo urban rent benchmarks, and IMF PPP GDP per capita. Curated by <a href="https://x.com/crlaze" target="_blank" rel="noopener" style="color:var(--terra-hi);font-weight:700;text-decoration:none;">@crlaze</a>.
+        </div>
+        <div class="mono">Independent interactive visualization · Not affiliated with Anthropic PBC</div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- HARD ENTRY GATE ON LOAD (DIPLOMATIC PASSPORT CONTROL · SHARE COPY-LINK + FOLLOW @crlaze · ZERO BYPASS) -->
+  <div class="gate-bg" id="passModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="gate-card">
+      <div class="gate-banner">
+        <span class="gate-seal mono">✦ BORDER CONTROL · 190 PLACES · ANTHROPIC AEI</span>
+        <span class="gate-stamp-mini mono">2027 VISA</span>
+      </div>
+      <div class="gate-body">
+        <div class="gate-author">
+          <div class="ga-left">
+            <img src="avatar.jpg" alt="Crláze" />
+            <div>
+              <div class="ga-name">Crláze</div>
+              <div class="ga-handle mono">@crlaze · ismycountrycooked.com</div>
+            </div>
+          </div>
+          <span class="ga-pill mono">190 PLACES</span>
+        </div>
+
+        <h3 class="gate-title" id="pmTitle">Unlock your 2027 Anthropic AI Passport</h3>
+        <p class="gate-sub">Instant browser access to all 70 countries, all 50 US states + D.C., 69 major cities, housing-to-income shock scores, and Head-to-Head VS mode.</p>
+
+        <div class="gate-tiles">
+          <div class="gt-tile" id="pmTile1">
+            <span class="gt-ico">♥</span>
+            <div><div class="gt-lbl">Like &amp; Save</div><div class="gt-sub">Bookmark for 2027</div></div>
+          </div>
+          <div class="gt-tile" id="pmTile2">
+            <span class="gt-ico">↗</span>
+            <div><div class="gt-lbl">Share → Copy link</div><div class="gt-sub">Includes ?s= tag</div></div>
+          </div>
+        </div>
+
+        <div class="gate-prog">
+          <span class="gp-seg active" id="pmSeg1"></span>
+          <span class="gp-seg" id="pmSeg2"></span>
+        </div>
+
+        <!-- Step 1: Share -> Copy link (?s= check · ZERO Open post link · ZERO close button) -->
+        <div id="pmStep1">
+          <div class="gate-row-hdr">
+            <span>Step 1 · Paste @crlaze post share link</span>
+          </div>
+          <p class="gate-hint">On the <b>@crlaze</b> post you came from, tap <b>Share → Copy link</b> (includes <b>?s=</b>), then paste it below.</p>
+          <div class="gate-input-box">
+            <input id="pmUrlInput" type="text" placeholder="x.com/crlaze/status/...?s=20" autocomplete="off" />
+            <button class="gate-paste" id="pmPasteBtn" type="button">Paste</button>
+          </div>
+          <div class="gate-err" id="pmErr"></div>
+          <button class="gate-cta" id="pmContinueBtn" type="button">Continue to Step 2 →</button>
+        </div>
+
+        <!-- Step 2: Follow @crlaze -->
+        <div id="pmStep2" class="hidden">
+          <div class="gate-row-hdr">
+            <span>Step 2 · Follow @crlaze on X</span>
+            <span class="mono" style="color:var(--green);font-size:11px;">Step 1 Verified ✓</span>
+          </div>
+          <p class="gate-hint">Tap Follow below to issue your <b>2027 Economic Passport Pass</b> automatically in 4 seconds.</p>
+          <a class="gate-cta" id="pmFollowBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="margin-top:12px;">Follow @crlaze on X ↗</a>
+          <div class="gate-verify hidden" id="pmVerifyWrap">
+            <div class="gv-bar"><div class="gv-fill" id="pmVerifyFill"></div></div>
+            <div class="gv-txt mono" id="pmVerifyTxt">Verifying @crlaze follow...</div>
+          </div>
+          <button class="gate-back" id="pmBackBtn" type="button">← Back to Step 1</button>
+        </div>
+
+        <!-- Done -->
+        <div id="pmDone" class="hidden">
+          <div class="gate-row-hdr" style="margin-top:14px;">
+            <span style="color:var(--green);">✓ 2027 Passport Cleared</span>
+            <span class="mono" style="font-size:11px;color:var(--terra-hi);">190 PLACES OPEN</span>
+          </div>
+          <p class="gate-hint" style="margin-top:8px;">All 70 countries, 51 US states &amp; D.C., 69 cities, global map, VS battles and PNG stamp export are now unlocked.</p>
+          <button class="gate-cta" id="pmEnterBtn" type="button" style="margin-top:14px;">Stamp My Passport →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=2"></script>
+  <script src="audio.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
