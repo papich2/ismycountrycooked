@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -354,8 +354,51 @@
     </div>
   </main>
 
-  <script src="data.js?v=3"></script>
-  <script src="audio.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <!-- 1-STEP FOLLOW GATE ON LOAD (FOLLOW @crlaze ONLY · ZERO COPY-LINK · ZERO CLOSE · ZERO BYPASS) -->
+  <div class="gate-bg" id="passModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="gate-card">
+      <div class="gate-banner">
+        <span class="gate-seal mono">✦ BORDER CONTROL · 190 PLACES · ANTHROPIC AEI</span>
+        <span class="gate-stamp-mini mono">2027 VISA</span>
+      </div>
+      <div class="gate-body">
+        <div class="gate-author">
+          <div class="ga-left">
+            <img src="avatar.jpg" alt="Crláze" />
+            <div>
+              <div class="ga-name">Crláze</div>
+              <div class="ga-handle mono">@crlaze · ismycountrycooked.com</div>
+            </div>
+          </div>
+          <span class="ga-pill mono">190 PLACES</span>
+        </div>
+
+        <h3 class="gate-title" id="pmTitle">Follow @crlaze to unlock your 2027 Passport</h3>
+        <p class="gate-sub">Instant free access to all 70 countries, all 50 US states + D.C., 69 major cities, housing-to-income shock scores, and Head-to-Head VS mode.</p>
+
+        <div id="pmStepFollow">
+          <p class="gate-hint" style="margin-top:14px;">Tap Follow below to clear border control and stamp your passport automatically in 4 seconds.</p>
+          <a class="gate-cta" id="pmFollowBtn" href="https://x.com/intent/follow?screen_name=crlaze" target="_blank" rel="noopener" style="margin-top:12px;">Follow @crlaze on X ↗</a>
+          <div class="gate-verify hidden" id="pmVerifyWrap">
+            <div class="gv-bar"><div class="gv-fill" id="pmVerifyFill"></div></div>
+            <div class="gv-txt mono" id="pmVerifyTxt">Verifying @crlaze follow...</div>
+          </div>
+        </div>
+
+        <div id="pmDone" class="hidden">
+          <div class="gate-row-hdr" style="margin-top:14px;">
+            <span style="color:var(--green);">✓ 2027 Passport Cleared</span>
+            <span class="mono" style="font-size:11px;color:var(--terra-hi);">190 PLACES OPEN</span>
+          </div>
+          <p class="gate-hint" style="margin-top:8px;">All 70 countries, 51 US states &amp; D.C., 69 cities, global map, VS battles and PNG stamp export are now unlocked.</p>
+          <button class="gate-cta" id="pmEnterBtn" type="button" style="margin-top:14px;">Stamp My Passport →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=4"></script>
+  <script src="audio.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

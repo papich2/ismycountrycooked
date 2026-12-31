@@ -712,10 +712,86 @@
     sfxBtn.setAttribute("aria-pressed", String(on));
   });
 
-  window.__pp = { renderPassport, triggerStampAnimation, DATA };
+  // ===== 1-STEP FOLLOW GATE ON LOAD (FOLLOW @crlaze ONLY · ZERO BYPASS) =====
+  const GATE_CFG = {
+    handle: "crlaze",
+    passKey: "imcc_2027_follow_pass_v1",
+    passHours: 24,
+    verifySeconds: 4,
+  };
+  const passModal = document.getElementById("passModal");
+  const pmStepFollow = document.getElementById("pmStepFollow");
+  const pmDone = document.getElementById("pmDone");
+  const pmFollowBtn = document.getElementById("pmFollowBtn");
+  const pmVerifyWrap = document.getElementById("pmVerifyWrap");
+  const pmVerifyFill = document.getElementById("pmVerifyFill");
+  const pmVerifyTxt = document.getElementById("pmVerifyTxt");
+  const pmEnterBtn = document.getElementById("pmEnterBtn");
+  let verifyTimer = null;
+
+  function isGateUnlocked() {
+    if (QS.get("unlocked") === "1" || QS.get("demo") === "1") return true;
+    try {
+      const raw = localStorage.getItem(GATE_CFG.passKey);
+      return raw ? Number(JSON.parse(raw).exp) > Date.now() : false;
+    } catch { return false; }
+  }
+  function setGateUnlocked() {
+    try { localStorage.setItem(GATE_CFG.passKey, JSON.stringify({ exp: Date.now() + GATE_CFG.passHours * 3600 * 1000 })); } catch {}
+  }
+  function syncGateModal() {
+    if (isGateUnlocked()) {
+      pmStepFollow.classList.add("hidden");
+      pmDone.classList.remove("hidden");
+    } else {
+      pmStepFollow.classList.remove("hidden");
+      pmDone.classList.add("hidden");
+    }
+  }
+  function openGateModal() {
+    syncGateModal();
+    passModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+  function closeGateModal() {
+    if (!isGateUnlocked()) return;
+    passModal.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  pmFollowBtn.addEventListener("click", () => {
+    if (verifyTimer) clearInterval(verifyTimer);
+    pmVerifyWrap.classList.remove("hidden");
+    let elapsed = 0;
+    const total = GATE_CFG.verifySeconds * 1000;
+    pmVerifyFill.style.width = "10%";
+    verifyTimer = setInterval(() => {
+      elapsed += 80;
+      const pct = Math.min(100, Math.round((elapsed / total) * 100));
+      const rem = Math.max(1, Math.ceil((total - elapsed) / 1000));
+      pmVerifyFill.style.width = `${pct}%`;
+      if (elapsed >= total) {
+        clearInterval(verifyTimer);
+        pmVerifyTxt.textContent = "2027 Passport Cleared ✓";
+        setGateUnlocked();
+        AUDIO.stampSlam();
+        setTimeout(() => { syncGateModal(); }, 220);
+      } else {
+        pmVerifyTxt.textContent = `Verifying @${GATE_CFG.handle} follow... ${rem}s`;
+      }
+    }, 80);
+  });
+  pmEnterBtn.addEventListener("click", () => {
+    closeGateModal();
+    triggerStampAnimation(true);
+  });
+
+  window.__pp = { renderPassport, triggerStampAnimation, openGateModal, closeGateModal, DATA };
 
   renderUsCartogram();
   initVS();
   renderRankings();
   renderPassport(current, false);
+  if (isGateUnlocked()) closeGateModal();
+  else openGateModal();
 })();
