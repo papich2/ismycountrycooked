@@ -712,32 +712,21 @@
     sfxBtn.setAttribute("aria-pressed", String(on));
   });
 
-  // ===== HARD ENTRY GATE (SHARE COPY-LINK ?s= + FOLLOW @crlaze · ZERO BYPASS) =====
+  // ===== 1-STEP FOLLOW GATE ON LOAD (FOLLOW @crlaze ONLY · ZERO BYPASS) =====
   const GATE_CFG = {
     handle: "crlaze",
-    passKey: "imcc_2027_passport_pass_v1",
-    stepKey: "imcc_2027_gate_step_v1",
+    passKey: "imcc_2027_follow_pass_v1",
     passHours: 24,
     verifySeconds: 4,
   };
   const passModal = document.getElementById("passModal");
-  const pmUrlInput = document.getElementById("pmUrlInput");
-  const pmPasteBtn = document.getElementById("pmPasteBtn");
-  const pmErr = document.getElementById("pmErr");
-  const pmContinueBtn = document.getElementById("pmContinueBtn");
-  const pmFollowBtn = document.getElementById("pmFollowBtn");
-  const pmBackBtn = document.getElementById("pmBackBtn");
-  const pmEnterBtn = document.getElementById("pmEnterBtn");
-  const pmStep1 = document.getElementById("pmStep1");
-  const pmStep2 = document.getElementById("pmStep2");
+  const pmStepFollow = document.getElementById("pmStepFollow");
   const pmDone = document.getElementById("pmDone");
-  const pmSeg1 = document.getElementById("pmSeg1");
-  const pmSeg2 = document.getElementById("pmSeg2");
-  const pmTile1 = document.getElementById("pmTile1");
-  const pmTile2 = document.getElementById("pmTile2");
+  const pmFollowBtn = document.getElementById("pmFollowBtn");
   const pmVerifyWrap = document.getElementById("pmVerifyWrap");
   const pmVerifyFill = document.getElementById("pmVerifyFill");
   const pmVerifyTxt = document.getElementById("pmVerifyTxt");
+  const pmEnterBtn = document.getElementById("pmEnterBtn");
   let verifyTimer = null;
 
   function isGateUnlocked() {
@@ -752,21 +741,14 @@
   }
   function syncGateModal() {
     if (isGateUnlocked()) {
-      pmStep1.classList.add("hidden"); pmStep2.classList.add("hidden"); pmDone.classList.remove("hidden");
-      pmSeg1.className = "gp-seg done"; pmSeg2.className = "gp-seg done";
-      pmTile1.classList.add("done"); pmTile2.classList.add("done");
-    } else if (sessionStorage.getItem(GATE_CFG.stepKey) === "2") {
-      pmStep1.classList.add("hidden"); pmStep2.classList.remove("hidden"); pmDone.classList.add("hidden");
-      pmSeg1.className = "gp-seg done"; pmSeg2.className = "gp-seg active";
-      pmTile1.classList.add("done"); pmTile2.classList.add("done");
+      pmStepFollow.classList.add("hidden");
+      pmDone.classList.remove("hidden");
     } else {
-      pmStep1.classList.remove("hidden"); pmStep2.classList.add("hidden"); pmDone.classList.add("hidden");
-      pmSeg1.className = "gp-seg active"; pmSeg2.className = "gp-seg";
-      pmTile1.classList.remove("done"); pmTile2.classList.remove("done");
+      pmStepFollow.classList.remove("hidden");
+      pmDone.classList.add("hidden");
     }
   }
   function openGateModal() {
-    pmErr.textContent = "";
     syncGateModal();
     passModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
@@ -776,39 +758,7 @@
     passModal.classList.add("hidden");
     document.body.style.overflow = "";
   }
-  function validateShareLink(raw) {
-    const s = (raw || "").trim();
-    if (!s) return { ok: false, msg: "Paste the @crlaze post link first to continue." };
-    if (/^(?:https?:\/\/)?t\.co\/[A-Za-z0-9]+/i.test(s)) return { ok: true };
-    const isStatus = /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/(?:crlaze|i)\/status\/\d+/i.test(s);
-    if (isStatus && /[?&]s=\d+/i.test(s)) return { ok: true };
-    if (isStatus) return { ok: false, msg: "Use Share → Copy link on X so the link includes ?s=20 (not the browser URL)." };
-    return { ok: false, msg: "Paste @crlaze's X share link (x.com/crlaze/status/...?s=20)." };
-  }
 
-  pmPasteBtn.addEventListener("click", async () => {
-    pmErr.textContent = "";
-    try {
-      const t = await navigator.clipboard.readText();
-      if (t) pmUrlInput.value = t.trim(); else pmUrlInput.focus();
-    } catch {
-      pmUrlInput.focus(); pmErr.textContent = "Press Ctrl+V / Cmd+V inside the box to paste.";
-    }
-  });
-  pmContinueBtn.addEventListener("click", () => {
-    const res = validateShareLink(pmUrlInput.value);
-    if (!res.ok) { pmErr.textContent = res.msg; return; }
-    pmErr.textContent = "";
-    sessionStorage.setItem(GATE_CFG.stepKey, "2");
-    syncGateModal();
-  });
-  pmUrlInput.addEventListener("keydown", (e) => { if (e.key === "Enter") pmContinueBtn.click(); });
-  pmBackBtn.addEventListener("click", () => {
-    if (verifyTimer) clearInterval(verifyTimer);
-    pmVerifyWrap.classList.add("hidden");
-    sessionStorage.setItem(GATE_CFG.stepKey, "1");
-    syncGateModal();
-  });
   pmFollowBtn.addEventListener("click", () => {
     if (verifyTimer) clearInterval(verifyTimer);
     pmVerifyWrap.classList.remove("hidden");
@@ -825,7 +775,7 @@
         pmVerifyTxt.textContent = "2027 Passport Cleared ✓";
         setGateUnlocked();
         AUDIO.stampSlam();
-        setTimeout(() => { syncGateModal(); }, 240);
+        setTimeout(() => { syncGateModal(); }, 220);
       } else {
         pmVerifyTxt.textContent = `Verifying @${GATE_CFG.handle} follow... ${rem}s`;
       }
